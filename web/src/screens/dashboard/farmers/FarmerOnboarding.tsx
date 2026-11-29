@@ -18,7 +18,10 @@ import {
 type PhoneOwner = { phone: string; member: { id: string; name: string; memberNumber: string; village?: string | null; canBeSupervisor: boolean } | null };
 
 function AddFarmerModal({ onClose, onCreated }: { onClose: () => void; onCreated: (message: string, password?: string) => void }) {
-  const [form, setForm] = useState({ firstName: '', lastName: '', phone: '', nationalId: '', email: '', village: '' });
+  const [form, setForm] = useState({
+    firstName: '', lastName: '', phone: '', nationalId: '', email: '', village: '',
+    dateOfBirth: '', gender: '', district: '', ward: '',
+  });
   const [hectare, setHectare] = useState<{ id: string; code: string } | null>(null);
   const [guardian, setGuardian] = useState<MemberLite | null>(null);
   // Set when the number typed already belongs to someone: a member of this AMCOS becomes the guardian by themselves.
@@ -65,8 +68,10 @@ function AddFarmerModal({ onClose, onCreated }: { onClose: () => void; onCreated
       const res = await farmersApi.create({
         firstName: form.firstName.trim(), lastName: form.lastName.trim(), phone: hasPhone ? form.phone.trim() : undefined,
         idType: nida ? 'NIDA' : undefined, idNumber: nida || undefined,
-        email: form.email.trim() || undefined, village: form.village.trim() || undefined, hectareId: hectare!.id,
-        guardianId: known?.member ? undefined : guardian?.id,
+        email: form.email.trim() || undefined, village: form.village.trim() || undefined,
+        dateOfBirth: form.dateOfBirth || undefined, gender: form.gender || undefined,
+        district: form.district.trim() || undefined, ward: form.ward.trim() || undefined,
+        hectareId: hectare!.id, guardianId: known?.member ? undefined : guardian?.id,
       });
       const name = form.firstName.trim();
       const who = known?.member?.name ?? guardian?.name;
@@ -110,6 +115,23 @@ function AddFarmerModal({ onClose, onCreated }: { onClose: () => void; onCreated
         </Section>
 
         <More title="More details (optional)">
+          <Row>
+            <Field label="Gender" optional>
+              <select className="input-field" value={form.gender} onChange={(e) => set('gender', e.target.value)}>
+                <option value="">—</option>
+                <option value="MALE">Male</option>
+                <option value="FEMALE">Female</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </Field>
+            <Field label="Date of birth" optional>
+              <input className="input-field" type="date" value={form.dateOfBirth} onChange={(e) => set('dateOfBirth', e.target.value)} />
+            </Field>
+          </Row>
+          <Row>
+            <Field label="District" optional><input className="input-field" value={form.district} onChange={(e) => set('district', e.target.value)} autoComplete="off" /></Field>
+            <Field label="Ward" optional><input className="input-field" value={form.ward} onChange={(e) => set('ward', e.target.value)} autoComplete="off" /></Field>
+          </Row>
           <Row>
             <Field label="Email" optional error={errors.email}><input className="input-field" type="email" value={form.email} onChange={(e) => set('email', e.target.value)} autoComplete="off" /></Field>
             <Field label="Village" optional><input className="input-field" value={form.village} onChange={(e) => set('village', e.target.value)} autoComplete="off" /></Field>
