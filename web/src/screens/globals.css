@@ -308,18 +308,14 @@ body {
   padding: 16px 18px 14px;
 }
 :root[data-app='cooperatives'] .sidebar-logo {
-  background: #1D4ED8;
-  border-bottom: 1px solid color-mix(in srgb, #1E3A8A 40%, transparent);
+  background: var(--green-700);
+  border-bottom: 1px solid color-mix(in srgb, var(--green-900) 35%, transparent);
 }
 :root[data-app='cooperatives'] .sidebar-logo-name {
   color: #fff;
 }
 :root[data-app='cooperatives'] .sidebar-logo-sub {
   color: color-mix(in srgb, #fff 78%, transparent);
-}
-:root[data-app='cooperatives'] .sidebar-logo-icon {
-  background: #fff;
-  box-shadow: 0 3px 10px rgba(30, 58, 138, 0.35);
 }
 .sidebar-logo-icon {
   width: 36px;
