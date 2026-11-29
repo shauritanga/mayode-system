@@ -195,7 +195,7 @@ function Logo() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/app-icon.png" alt="" className="sidebar-logo-icon" />
       <div className="sidebar-logo-text">
-        <div className="sidebar-logo-name">{APP_MODE === 'cooperatives' ? 'MAYODATA' : 'MAYODE'}</div>
+        <div className="sidebar-logo-name">{APP_MODE === 'cooperatives' ? 'MAYOData' : 'MAYODE'}</div>
         <div className="sidebar-logo-sub">{APP_MODE_LABEL[APP_MODE]}</div>
       </div>
     </div>

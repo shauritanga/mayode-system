@@ -1,0 +1,21 @@
+---
+description: After finishing a feature or fix, commit, push, and deploy to production without waiting to be asked
+alwaysApply: true
+---
+
+# Commit and deploy when done
+
+When a feature implementation or bug fix is finished and working, **commit, push, and deploy to production in the same turn** — do not wait for the user to say “commit and deploy” or “yes”.
+
+## Do this
+
+1. **Commit** with a concise message (no Claude/Anthropic co-author lines).
+2. **Push** to `origin` on the current branch (usually `main`).
+3. **Deploy** via the GitHub pull workflow on production (`139.59.139.30`, `/var/www/mayode-system`) — see `production-deploy.mdc`. Rebuild/restart only what changed (e.g. `mayode-api`, `mayode-web-cooperatives`).
+
+## Exceptions — ask first or skip deploy
+
+- The user explicitly says not to commit or not to deploy.
+- Changes are exploratory, incomplete, or the user is still iterating mid-task.
+- Only docs/rules/config with no production impact (commit if useful; deploy only if needed).
+- Secrets, `.env`, or destructive DB/seed work — never deploy those without an explicit ask.
