@@ -53,9 +53,7 @@ function AddFarmerModal({ onClose, onCreated }: { onClose: () => void; onCreated
     if (hasPhone && !validPhone(form.phone)) found.phone = 'Enter a valid phone number, e.g. +255712345678';
     if (!hasPhone && !guardian) found.phone = 'Enter the farmer’s phone number, or choose the guardian below';
     const nida = form.nationalId.replace(/[\s-]/g, '');
-    const underGuardian = !!guardian || !!owner?.member;
-    if (!underGuardian && !/^\d{20}$/.test(nida)) found.nationalId = nida ? 'A national ID (NIDA) has 20 digits, e.g. 19900101-12345-00001-23' : 'National ID is required, unless a guardian is chosen';
-    if (underGuardian && nida && !/^\d{20}$/.test(nida)) found.nationalId = 'A national ID (NIDA) has 20 digits, e.g. 19900101-12345-00001-23';
+    if (nida && !/^\d{20}$/.test(nida)) found.nationalId = 'A national ID (NIDA) has 20 digits, e.g. 19900101-12345-00001-23';
     if (form.email && !/^\S+@\S+\.\S+$/.test(form.email)) found.email = 'Enter a valid email address';
     if (!hectare) found.hectare = 'Choose the hectare this farmer holds';
     const known = hasPhone && !found.phone ? (owner ?? await checkPhone()) : null;
@@ -95,7 +93,7 @@ function AddFarmerModal({ onClose, onCreated }: { onClose: () => void; onCreated
           <Field label="Phone" error={errors.phone} hint="Their sign-in name. A number already used by a member makes that member the guardian.">
             <input className="input-field" inputMode="tel" value={form.phone} onChange={(e) => set('phone', e.target.value)} onBlur={() => void checkPhone()} placeholder="+255712345678" autoComplete="off" />
           </Field>
-          <Field label={guardian || ownerIsMember ? 'National ID (NIDA)' : 'National ID (NIDA) *'} error={errors.nationalId} hint="20 digits. Required so the same person cannot be registered twice. Not needed for a farmer registered under a guardian.">
+          <Field label="National ID (NIDA)" optional error={errors.nationalId} hint="20 digits if provided. Helps prevent the same person being registered twice.">
             <input className="input-field" inputMode="numeric" value={form.nationalId} onChange={(e) => set('nationalId', e.target.value.replace(/[^\d\s-]/g, ''))} placeholder="19900101-12345-00001-23" autoComplete="off" />
           </Field>
           {ownerIsMember && (
