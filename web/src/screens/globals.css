@@ -1029,41 +1029,11 @@ body {
   user-select: none;
 }
 
-/* Cooperative portal: blue chrome; gold avatar so it doesn’t disappear into the blue header. */
-:root[data-app='cooperatives'] .top-header {
-  background: #1D4ED8;
-  border-bottom-color: color-mix(in srgb, #1E3A8A 45%, transparent);
-  backdrop-filter: none;
-}
-:root[data-app='cooperatives'] .header-title {
-  color: #fff;
-}
-:root[data-app='cooperatives'] .top-header .icon-btn {
-  color: rgba(255, 255, 255, 0.88);
-}
-:root[data-app='cooperatives'] .top-header .icon-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.22);
-  color: #fff;
-}
-:root[data-app='cooperatives'] .top-header .icon-btn-dot {
-  border-color: #1D4ED8;
-}
 .header-divider {
   width: 1px;
   height: 22px;
   background: var(--border-strong);
   margin: 0 4px;
-}
-:root[data-app='cooperatives'] .header-divider {
-  background: rgba(255, 255, 255, 0.28);
-}
-:root[data-app='cooperatives'] .top-header .um-chevron {
-  color: rgba(255, 255, 255, 0.88) !important;
-}
-:root[data-app='cooperatives'] .avatar-circle {
-  background: linear-gradient(135deg, var(--gold-600), var(--gold-400));
-  box-shadow: 0 2px 8px rgba(180, 83, 9, 0.35);
 }
 
 .dropdown-menu {

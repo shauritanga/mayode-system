@@ -121,51 +121,12 @@
 :root[data-app='cooperatives'] .sidebar-more-pop .sidebar-link-label { display: inline; white-space: nowrap; }
 :root[data-app='cooperatives'] .sidebar-more-pop .sidebar-group-label { display: block; }
 
-/* ── Shell: top bar (solid blue; icons/title stay light so they read on both themes) ── */
-:root[data-app='cooperatives'] .top-header {
-  height: 60px;
-  padding: 0 28px;
-  gap: 12px;
-  background: #1D4ED8;
-  backdrop-filter: none;
-  border-bottom: 1px solid color-mix(in srgb, #1E3A8A 45%, transparent);
-}
-:root[data-app='cooperatives'] .header-title {
-  font-family: inherit;
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.3px;
-  color: #fff;
-}
+/* ── Shell: top bar ── */
+:root[data-app='cooperatives'] .top-header { height: 60px; padding: 0 28px; gap: 12px; background: var(--surface-1); backdrop-filter: none; border-bottom: 1px solid var(--border-subtle); }
+:root[data-app='cooperatives'] .header-title { font-family: inherit; font-size: 17px; font-weight: 600; letter-spacing: -0.3px; }
 :root[data-app='cooperatives'] .icon-btn { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--surface-2); }
 :root[data-app='cooperatives'] .icon-btn:hover { background: var(--surface-3); }
 :root[data-app='cooperatives'] .icon-btn-dot { border-color: var(--surface-2); }
-:root[data-app='cooperatives'] .top-header .icon-btn {
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-}
-:root[data-app='cooperatives'] .top-header .icon-btn:hover {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.35);
-  color: #fff;
-}
-:root[data-app='cooperatives'] .top-header .icon-btn-dot {
-  border-color: #1D4ED8;
-}
-:root[data-app='cooperatives'] .header-divider {
-  background: rgba(255, 255, 255, 0.28);
-}
-:root[data-app='cooperatives'] .top-header .um-chevron {
-  color: rgba(255, 255, 255, 0.9) !important;
-}
-/* Header avatar: gold so it doesn’t blend into the blue bar (sidebar avatar stays blue accent). */
-:root[data-app='cooperatives'] .top-header .um-avatar {
-  background: linear-gradient(135deg, #B45309, #F59E0B) !important;
-  color: #fff !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
-  box-shadow: 0 2px 8px rgba(180, 83, 9, 0.35);
-}
 
 /* ── Cards ── */
 :root[data-app='cooperatives'] .glass-card,
