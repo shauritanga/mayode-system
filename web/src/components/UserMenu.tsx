@@ -87,7 +87,7 @@ export default function UserMenu({ variant = 'header', collapsed = false }: { va
           </span>
         )}
         {!collapsed && (
-          <HugeiconsIcon className="um-chevron" icon={ChevronDownIcon} size={14} color="var(--text-secondary)" style={{ transform: open ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s ease' }} />
+          <HugeiconsIcon className="um-chevron" icon={ChevronDownIcon} size={14} color="currentColor" style={{ color: 'var(--text-secondary)', transform: open ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s ease' }} />
         )}
       </button>
 

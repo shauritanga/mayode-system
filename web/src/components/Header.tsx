@@ -278,7 +278,7 @@ export default function Header() {
         )}
       </div>
 
-      <div style={{ width: '1px', height: '22px', background: 'var(--border-strong)', margin: '0 4px' }} />
+      <div className="header-divider" aria-hidden="true" />
 
       <UserMenu variant="header" />
     </header>
